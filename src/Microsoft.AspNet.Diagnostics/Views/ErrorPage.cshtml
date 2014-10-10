@@ -1,7 +1,6 @@
 ﻿@using System
 @using System.Globalization
 @using System.Linq
-@using System.Net
 @using Views
 @functions
 {
@@ -34,7 +33,7 @@
         {
             foreach (var errorDetail in Model.ErrorDetails)
             {
-                <div class="titleerror">@errorDetail.Error.GetType().Name: @{ Output.Write(WebUtility.HtmlEncode(errorDetail.Error.Message).Replace("\r\n", "<br/>").Replace("\r", "<br/>").Replace("\n", "<br/>")); }</div>
+                <h2 class="titleerror">@errorDetail.Error.GetType().Name: @errorDetail.Error.Message</h2>
                 @{
                     StackFrame firstFrame = null;
                     firstFrame = errorDetail.StackFrames.FirstOrDefault();
