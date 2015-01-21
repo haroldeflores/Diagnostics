@@ -10,7 +10,7 @@
         "aspnet50": { },
         "aspnetcore50": {
             "dependencies": {
-                "System.Threading": "4.0.10-beta-*"
+                "System.Threading.ExecutionContext": "4.0.0-beta-*"
             }
         }
     }

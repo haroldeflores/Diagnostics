@@ -49,7 +49,7 @@ namespace Microsoft.AspNet.Diagnostics.Elm
             }
             else
             {
-                RenderDetailsPage(options, context);
+                RenderRequestDetailsPage(options, context);
             }
         }
 
@@ -57,6 +57,7 @@ namespace Microsoft.AspNet.Diagnostics.Elm
         {
             var model = new LogPageModel()
             {
+                // sort so most recent logs are first
                 Activities = _store.GetActivities(),
                 Options = options,
                 Path = _options.Path
@@ -66,23 +67,24 @@ namespace Microsoft.AspNet.Diagnostics.Elm
             await logPage.ExecuteAsync(context);
         }
 
-        private async void RenderDetailsPage(ViewOptions options, HttpContext context)
+        private async void RenderRequestDetailsPage(ViewOptions options, HttpContext context)
         {
             var parts = context.Request.Path.Value.Split('/');
             var id = Guid.Empty;
             if (!Guid.TryParse(parts[parts.Length - 1], out id))
             {
                 context.Response.StatusCode = 400;
-                await context.Response.WriteAsync("Invalid Id");
+                await context.Response.WriteAsync("Invalid Request Id");
                 return;
             }
-            var model = new DetailsPageModel()
+            var model = new RequestPageModel()
             {
-                Activity = _store.GetActivities().Where(a => a.Id == id).FirstOrDefault(),
+                RequestID = id,
+                Activity = _store.GetActivities().Where(a => a.HttpInfo?.RequestID == id).FirstOrDefault(),
                 Options = options
             };
-            var detailsPage = new DetailsPage(model);
-            await detailsPage.ExecuteAsync(context);
+            var requestPage = new RequestPage(model);
+            await requestPage.ExecuteAsync(context);
         }
 
         private async Task<Tuple<ViewOptions, bool>> ParseParams(HttpContext context)
@@ -93,7 +95,7 @@ namespace Microsoft.AspNet.Diagnostics.Elm
                 NamePrefix = string.Empty
             };
             var isRedirect = false;
-            var form = await context.Request.ReadFormAsync();
+            var form = await context.Request.GetFormAsync();
             if (form.ContainsKey("clear"))
             {
                 _store.Clear();

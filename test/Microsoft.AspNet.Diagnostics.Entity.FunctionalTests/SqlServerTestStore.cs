@@ -40,10 +40,7 @@ namespace Microsoft.AspNet.Diagnostics.Entity.Tests
 
         private void EnsureDeleted()
         {
-            var options = new DbContextOptions();
-            options.UseSqlServer(_connectionString);
-
-            using (var db = new DbContext(options))
+            using (var db = new DbContext(new DbContextOptions().UseSqlServer(_connectionString)))
             {
                 db.Database.EnsureDeleted();
             }
