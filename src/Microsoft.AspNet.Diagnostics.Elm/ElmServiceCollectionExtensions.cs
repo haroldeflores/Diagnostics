@@ -10,25 +10,26 @@ namespace Microsoft.Framework.DependencyInjection
     public static class ElmServiceCollectionExtensions
     {
         /// <summary>
-        /// Registers an <see cref="ElmStore"/> and configures default <see cref="ElmOptions"/>.
+        /// Registers an <see cref="ElmStore"/> and configures <see cref="ElmOptions"/>.
         /// </summary>
         public static IServiceCollection AddElm([NotNull] this IServiceCollection services)
         {
-            services.AddOptions();
-            services.AddSingleton<ElmStore>();
-            return services;
+            return services.AddElm(configureOptions: null);
         }
 
         /// <summary>
-        /// Configures a set of <see cref="ElmOptions"/> for the application.
+        /// Registers an <see cref="ElmStore"/> and configures <see cref="ElmOptions"/>.
         /// </summary>
-        /// <param name="services">The services available in the application.</param>
-        /// <param name="configureOptions">The <see cref="ElmOptions"/> which need to be configured.</param>
-        public static void ConfigureElm(
-            [NotNull] this IServiceCollection services, 
-            [NotNull] Action<ElmOptions> configureOptions)
+        public static IServiceCollection AddElm([NotNull] this IServiceCollection services, Action<ElmOptions> configureOptions)
         {
-            services.Configure(configureOptions);
+            services.AddSingleton<ElmStore>(); // registering the service so it can be injected into constructors
+
+            if (configureOptions != null)
+            {
+                services.Configure(configureOptions);
+            }
+
+            return services;
         }
     }
 }
