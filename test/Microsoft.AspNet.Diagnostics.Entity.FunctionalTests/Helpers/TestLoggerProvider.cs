@@ -40,7 +40,7 @@ namespace Microsoft.AspNet.Diagnostics.Entity.FunctionalTests.Helpers
                 return true;
             }
 
-            public IDisposable BeginScopeImpl(object state)
+            public IDisposable BeginScope(object state)
             {
                 return NullScope.Instance;
             }

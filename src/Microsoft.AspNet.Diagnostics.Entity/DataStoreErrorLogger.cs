@@ -62,7 +62,7 @@ namespace Microsoft.AspNet.Diagnostics.Entity
             return true;
         }
 
-        public virtual IDisposable BeginScopeImpl(object state)
+        public virtual IDisposable BeginScope(object state)
         {
             return NullScope.Instance;
         }
