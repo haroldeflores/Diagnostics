@@ -57,7 +57,7 @@ namespace Microsoft.AspNet.Diagnostics.Elm
             return _options.Filter(_name, logLevel);
         }
 
-        public IDisposable BeginScopeImpl(object state)
+        public IDisposable BeginScope(object state)
         {
             var scope = new ElmScope(_name, state);
             scope.Context = ElmScope.Current?.Context ?? GetNewActivityContext();
