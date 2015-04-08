@@ -161,7 +161,7 @@ namespace Microsoft.AspNet.Diagnostics.Entity.Tests
             {
                 using (var db = context.ApplicationServices.GetService<BloggingContextWithPendingModelChanges>())
                 {
-                    var migrator = ((IAccessor<Migrator>)db.Database).Service;
+                    var migrator = ((IAccessor<IMigrator>)db.Database).Service;
                     migrator.ApplyMigrations();
 
                     db.Blogs.Add(new Blog());
@@ -188,7 +188,14 @@ namespace Microsoft.AspNet.Diagnostics.Entity.Tests
                 {
                     services.AddEntityFramework().AddSqlServer();
                     var optionsBuilder = new DbContextOptionsBuilder();
-                    optionsBuilder.UseSqlServer(database.ConnectionString);
+                    if (!PlatformHelper.IsMono)
+                    {
+                        optionsBuilder.UseSqlServer(database.ConnectionString);
+                    }
+                    else
+                    {
+                        optionsBuilder.UseInMemoryStore();
+                    }
                     services.AddInstance<DbContextOptions>(optionsBuilder.Options);
                 });
 
@@ -309,7 +316,14 @@ namespace Microsoft.AspNet.Diagnostics.Entity.Tests
                     services.AddScoped<TContext>();
 
                     var optionsBuilder = new DbContextOptionsBuilder();
-                    optionsBuilder.UseSqlServer(database.ConnectionString);
+                    if (!PlatformHelper.IsMono)
+                    {
+                        optionsBuilder.UseSqlServer(database.ConnectionString);
+                    }
+                    else
+                    {
+                        optionsBuilder.UseInMemoryStore();
+                    }
                     services.AddInstance(optionsBuilder.Options);
                 });
             }
