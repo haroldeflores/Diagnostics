@@ -34,12 +34,12 @@ using Microsoft.AspNet.Diagnostics.Entity.Views
 
     public string UrlEncode(string content)
     {
-        return UrlEncoder.Encode(content);
+        return UrlEncoder.UrlEncode(content);
     }
 
     public string JavaScriptEncode(string content)
     {
-        return JavaScriptEncoder.Encode(content);
+        return JavaScriptStringEncoder.JavaScriptStringEncode(content);
     }
 
 #line default

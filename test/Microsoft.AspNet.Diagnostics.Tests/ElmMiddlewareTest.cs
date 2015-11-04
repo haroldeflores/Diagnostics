@@ -207,10 +207,10 @@ namespace Microsoft.AspNet.Diagnostics.Tests
                 .Returns(new QueryString());
             contextMock
                 .SetupGet(c => c.Request.Query)
-                .Returns(new Mock<IQueryCollection>().Object);
+                .Returns(new Mock<IReadableStringCollection>().Object);
             contextMock
                 .SetupGet(c => c.Request.Cookies)
-                .Returns(new Mock<IRequestCookieCollection>().Object);
+                .Returns(new Mock<IReadableStringCollection>().Object);
             contextMock
                 .Setup(c => c.Request.ReadFormAsync(It.IsAny<System.Threading.CancellationToken>()))
                 .Returns(Task.FromResult(new Mock<IFormCollection>().Object));
