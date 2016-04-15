@@ -137,7 +137,7 @@
     };
 
     function frame(el) {
-        ns(".source .collapsible", el).toggle();
+        ns(el).children(".source .collapsible").toggle();
     }
 
     function tab(el) {
