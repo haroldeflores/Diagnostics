@@ -3,13 +3,14 @@
 
 using System.Collections.Generic;
 using Microsoft.AspNetCore.Builder;
+using Microsoft.Extensions.StackTrace.Sources;
 
-namespace Microsoft.AspNetCore.Diagnostics.Views
+namespace Microsoft.AspNetCore.Diagnostics.RazorViews
 {
     /// <summary>
     /// Holds data to be displayed on the compilation error page.
     /// </summary>
-    public class CompilationErrorPageModel
+    internal class CompilationErrorPageModel
     {
         /// <summary>
         /// Options for what output to display.
@@ -19,6 +20,6 @@ namespace Microsoft.AspNetCore.Diagnostics.Views
         /// <summary>
         /// Detailed information about each parse or compilation error.
         /// </summary>
-        public IList<ErrorDetails> ErrorDetails { get; } = new List<ErrorDetails>();
+        public IList<ExceptionDetails> ErrorDetails { get; } = new List<ExceptionDetails>();
     }
 }

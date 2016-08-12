@@ -1,6 +1,6 @@
 using System;
 
-namespace Microsoft.AspNetCore.Diagnostics.Elm.Views
+namespace Microsoft.AspNetCore.Diagnostics.Elm.RazorViews
 {
     public class DetailsPageModel
     {

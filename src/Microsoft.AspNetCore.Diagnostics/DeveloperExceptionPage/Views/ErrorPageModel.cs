@@ -5,13 +5,14 @@ using System.Collections.Generic;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Primitives;
+using Microsoft.Extensions.StackTrace.Sources;
 
-namespace Microsoft.AspNetCore.Diagnostics.Views
+namespace Microsoft.AspNetCore.Diagnostics.RazorViews
 {
     /// <summary>
     /// Holds data to be displayed on the error page.
     /// </summary>
-    public class ErrorPageModel
+    internal class ErrorPageModel
     {
         /// <summary>
         /// Options for what output to display.
@@ -21,7 +22,7 @@ namespace Microsoft.AspNetCore.Diagnostics.Views
         /// <summary>
         /// Detailed information about each exception in the stack.
         /// </summary>
-        public IEnumerable<ErrorDetails> ErrorDetails { get; set; }
+        public IEnumerable<ExceptionDetails> ErrorDetails { get; set; }
 
         /// <summary>
         /// Parsed query data.
